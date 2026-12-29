@@ -1,5 +1,5 @@
 ---
-- name: Set Certbot package name and versions (Ubuntu >= 26.04)
+- name: Set Certbot package name and versions (Debian Trixie)
   set_fact:
     certbot_version: 4.0.0-2+deb13u1
     certbot_nginx_version: 4.0.0-2
@@ -10,7 +10,7 @@
 
   - name: Set Certbot package name and versions (Ubuntu >= 26.04)
     set_fact:
-      certbot_version: 4.0.0-4
+      certbot_version: 4.0.0-4ubuntu0.1
       certbot_nginx_version: 4.0.0-3
       certbot_nginx_name: python3-certbot-nginx
     when: ansible_distribution_version >= "26.04"

@@ -12,6 +12,7 @@
     --cert-name '{{ certbot_nginx_cert_name }}'
     {% endif %}
     {% if letsencrypt_staging %} --staging {% endif %}
+    --elliptic-curve secp384r1
   when: not letsencrypt_cert.stat.exists
 
 # Check if we need or don't need to force the generation of a new certificate
@@ -40,5 +41,6 @@
     {% endif %}
     {% if letsencrypt_staging %} --staging {% endif %}
     {% if ansible_distribution_version >= "20.04" %} --non-interactive {% endif %}
+    --elliptic-curve secp384r1
   when: letsencrypt_cert.stat.exists and certbot_force_update | bool
   notify: reload nginx
